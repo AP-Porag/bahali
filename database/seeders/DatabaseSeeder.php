@@ -25,8 +25,8 @@ class DatabaseSeeder extends Seeder
             LanguageSeeder::class,
             CredentialSeeder::class,
             UserSeeder::class,
-            ProviderSeeder::class,
-            ProviderSupportAreaSeeder::class,
+            //ProviderSeeder::class,
+            //ProviderSupportAreaSeeder::class,
         ]);
 
         // Public directory filter dropdowns are cached — refresh after seeding
