@@ -65,7 +65,7 @@ If you are a provider who serves Caribbean communities, we would love for you to
 Seeking professional or community support can sit alongside faith, family and the other sources of strength you value. You do not have to choose between them.
 
 Whether you are exploring support for yourself or helping someone you love, you are welcome here. Seeking support is a sign of strength. You can begin with questions, uncertainty and whatever words you have today.',
-            'image' => '/images/connect/support-conversation.jpg',
+            'image' => '/images/connect/support-conversation.webp',
             'image_alt' => 'Two women in conversation, with one listening attentively.',
             'author_name' => 'Marsha Smith, PsyD, LCSW',
             'author_role' => 'Founder and Executive Director, Bahali Inc.',

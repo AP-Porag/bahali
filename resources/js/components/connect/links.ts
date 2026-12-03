@@ -16,6 +16,7 @@ export const CONNECT_URLS = {
     login: '/login', // existing provider login
     account: '/provider/dashboard', // existing provider dashboard
     editProfile: '/provider/profile/edit', // existing provider profile editor
+    adminDashboard: '/admin/dashboard',
     logout: '/logout', // Laravel logout (POST)
     how: '/how-it-works',
     about: '/about',

@@ -25,8 +25,8 @@ class DatabaseSeeder extends Seeder
             LanguageSeeder::class,
             CredentialSeeder::class,
             UserSeeder::class,
-            ProviderSeeder::class,
-            ProviderSupportAreaSeeder::class,
+            // ProviderSeeder::class,
+            // ProviderSupportAreaSeeder::class,
             BlogPostSeeder::class
         ]);
 

@@ -42,12 +42,15 @@ interface SharedProps {
 }
 
 /* "For Providers" disclosure — click/tap, Down Arrow, Escape returns focus, outside click closes. */
-function ProviderNavigation({ page, signedIn, t }: { page: ConnectPage; signedIn: boolean; t: (key: string) => string }) {
+function ProviderNavigation({ page, signedIn, role, t }: { page: ConnectPage; signedIn: boolean; role?: string | null; t: (key: string) => string }) {
     const [open, setOpen] = useState(false);
     // Dashboard and Edit profile both use page="account" — the address decides which menu item is current.
     const path = usePage().url.split('?')[0];
-    const onDashboard = path.startsWith(URLS.account);
-    const onEditProfile = path.startsWith(URLS.editProfile);
+    const isAdmin = role === 'admin';
+    const dashboardUrl = isAdmin ? URLS.adminDashboard : URLS.account;
+    const editProfileUrl = isAdmin ? URLS.adminDashboard : URLS.editProfile;
+    const onDashboard = path.startsWith(dashboardUrl);
+    const onEditProfile = path.startsWith(editProfileUrl);
     const root = useRef<HTMLDivElement>(null);
     const trigger = useRef<HTMLButtonElement>(null);
     const firstLink = useRef<HTMLAnchorElement>(null);
@@ -114,12 +117,14 @@ function ProviderNavigation({ page, signedIn, t }: { page: ConnectPage; signedIn
                 {/* Existing account system: provider login, or the provider account links once signed in. */}
                 {signedIn ? (
                     <>
-                        <Link ref={firstLink} href={URLS.account} aria-current={onDashboard ? 'page' : undefined} onClick={() => setOpen(false)}>
+                        <Link ref={firstLink} href={dashboardUrl} aria-current={onDashboard ? 'page' : undefined} onClick={() => setOpen(false)}>
                             {t('nav.dashboard')}
                         </Link>
-                        <Link href={URLS.editProfile} aria-current={onEditProfile ? 'page' : undefined} onClick={() => setOpen(false)}>
-                            {t('nav.edit')}
-                        </Link>
+                        {!isAdmin && (
+                            <Link href={URLS.editProfile} aria-current={onEditProfile ? 'page' : undefined} onClick={() => setOpen(false)}>
+                                {t('nav.edit')}
+                            </Link>
+                        )}
                         <Link as="button" method="post" href={URLS.logout} className="provider-nav-logout" onClick={() => setOpen(false)}>
                             {t('nav.logout')}
                         </Link>
@@ -167,6 +172,7 @@ export default function ConnectLayout({
     const { auth, connectLayout } = usePage<SharedProps>().props;
     const t = reader(connectLayout);
     const signedIn = !!auth?.user;
+    const role = auth?.user?.role ?? null;
     const [mobile, setMobile] = useState(false);
 
     // Headings reached by in-page links stay below the sticky header (reference: html { scroll-padding-top }).
@@ -223,7 +229,7 @@ export default function ConnectLayout({
                                 {t(label)}
                             </Link>
                         ))}
-                        <ProviderNavigation page={page} signedIn={signedIn} t={t} />
+                        <ProviderNavigation page={page} signedIn={signedIn} role={role} t={t} />
                     </nav>
 
                     <div className="header-actions">
@@ -278,12 +284,23 @@ export default function ConnectLayout({
                     <div className="footer-nav-column">
                         <h3>{t('footer.providers_title')}</h3>
                         <ul className="footer-link-group">
+                            {/* লগইন না থাকলে Join লিংক দেখাবে */}
+                            {!signedIn && (
+                                <li>
+                                    <Link href={URLS.providers}>{t('footer.providers_join')}</Link>
+                                </li>
+                            )}
+
                             <li>
-                                <Link href={URLS.providers}>{t('footer.providers_join')}</Link>
-                            </li>
-                            <li>
-                                <a href={signedIn ? URLS.account : URLS.login}>
-                                    {signedIn ? t('footer.providers_account') : t('footer.providers_login')}
+                                <a href={signedIn ? (role === 'admin' ? URLS.adminDashboard : URLS.account) : URLS.login}>
+                                    {/* 👇 এখানে কন্ডিশন বসানো হয়েছে */}
+                                    {
+                                        !signedIn
+                                            ? t('footer.providers_login')
+                                            : role === 'admin'
+                                              ? t('footer.admin_account') || 'My account' // Admin হলে এটি দেখাবে
+                                              : t('footer.providers_account') // Provider হলে এটি দেখাবে
+                                    }
                                 </a>
                             </li>
                         </ul>

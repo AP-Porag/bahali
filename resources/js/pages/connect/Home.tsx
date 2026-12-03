@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 import ConnectLayout from '@/components/connect/ConnectLayout';
 import { Rich, reader, type ConnectContent } from '@/components/connect/content';
@@ -28,8 +28,19 @@ interface Props {
     content?: ConnectContent;
 }
 
+interface SharedProps {
+    auth?: { user?: { role?: string } | null };
+    [key: string]: unknown;
+}
+
 export default function Home({ countries, topics, filters, reading = [], content }: Props) {
     const t = reader(content);
+
+    const { auth } = usePage<SharedProps>().props;
+    const signedIn = !!auth?.user;
+    const role = auth?.user?.role ?? null;
+    const isAdmin = role === 'admin';
+    const dashboardUrl = isAdmin ? URLS.adminDashboard : URLS.account;
     const faqs = [1, 2, 3, 4, 5].map((n) => [t(`faq${n}.q`), t(`faq${n}.a`)]).filter(([q]) => q);
 
     return (
@@ -49,12 +60,7 @@ export default function Home({ countries, topics, filters, reading = [], content
                         </p>
                     </div>
                     <div className="hero-art">
-                        <img
-                            src={t('hero.image')}
-                            alt={t('hero.image_alt')}
-                            width="1600"
-                            height="859"
-                        />
+                        <img src={t('hero.image')} alt={t('hero.image_alt')} width="1600" height="859" />
                     </div>
                 </div>
                 <div className="wrap search-wrap" id="search">
@@ -94,13 +100,7 @@ export default function Home({ countries, topics, filters, reading = [], content
                 </div>
                 <figure className="community-photo">
                     <figcaption>{t('how.caption')}</figcaption>
-                    <img
-                        src={t('how.image')}
-                        alt={t('how.image_alt')}
-                        width="1400"
-                        height="934"
-                        loading="lazy"
-                    />
+                    <img src={t('how.image')} alt={t('how.image_alt')} width="1400" height="934" loading="lazy" />
                 </figure>
             </section>
 
@@ -194,22 +194,24 @@ export default function Home({ countries, topics, filters, reading = [], content
                     </p>
                     <p className="bold-note">{t('providers.note')}</p>
                     <div className="button-row">
-                        <Link className="button" href={URLS.providers}>
-                            {t('providers.button')}
-                        </Link>
-                        <a className="text-button" href={URLS.login}>
-                            {t('providers.login')}
-                        </a>
+                        {signedIn ? (
+                            <Link className="button" href={dashboardUrl}>
+                                {t('providers.dashboard') || 'My Dashboard'}
+                            </Link>
+                        ) : (
+                            <>
+                                <Link className="button" href={URLS.providers}>
+                                    {t('providers.button') || 'Join Bahali Connect'}
+                                </Link>
+                                <a className="text-button" href={URLS.login}>
+                                    {t('providers.login') || 'Provider login'}
+                                </a>
+                            </>
+                        )}
                     </div>
                 </div>
                 <figure className="connect-photo" style={{ ['--photo-ratio' as string]: '4 / 3' }}>
-                    <img
-                        src={t('providers.image')}
-                        alt={t('providers.image_alt')}
-                        width="1400"
-                        height="1050"
-                        loading="lazy"
-                    />
+                    <img src={t('providers.image')} alt={t('providers.image_alt')} width="1400" height="1050" loading="lazy" />
                 </figure>
             </section>
 

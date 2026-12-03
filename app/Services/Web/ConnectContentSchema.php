@@ -101,7 +101,7 @@ class ConnectContentSchema
                 self::f('hero.title', 'Heading', "Find support.\nFeel *understood.*", 'textarea', $h),
                 self::f('hero.lead', 'Intro', 'Explore providers offering mental health care and community support for Caribbean communities and the diaspora.', 'textarea', $h),
                 self::f('hero.note', 'Note', 'For you, your family or someone you care about. It is okay to ask for support, even if you are not sure where to start.', 'textarea', $h),
-                self::f('hero.image', 'Photograph', '/images/connect/support-conversation.jpg', 'image', 'Landscape photo, about 1600×860.'),
+                self::f('hero.image', 'Photograph', '/images/connect/support-conversation.webp', 'image', 'Landscape photo, about 1600×860.'),
                 self::f('hero.image_alt', 'Photograph description (alt text)', 'Two women in conversation, with one listening attentively.'),
             ]),
             self::section('search', 'Search Box', 'The "Search for support" box under the hero.', [
@@ -134,7 +134,7 @@ class ConnectContentSchema
                 self::f('how.step3.title', 'Title', 'Make a connection', 'text', null, 'Step 03'),
                 self::f('how.step3.body', 'Text', 'Reach out to ask about availability and next steps.', 'textarea', $h, 'Step 03'),
                 self::f('how.caption', 'Photograph Caption', 'Support can begin with a conversation.', 'text', null, 'Photograph'),
-                self::f('how.image', 'Photograph', '/images/connect/community-connection.jpg', 'image', 'Landscape photo, about 1400×930.', 'Photograph'),
+                self::f('how.image', 'Photograph', '/images/connect/community-connection.webp', 'image', 'Landscape photo, about 1400×930.', 'Photograph'),
                 self::f('how.image_alt', 'Photograph description (alt text)', 'Two older women smiling together on a bench.', 'text', null, 'Photograph'),
             ]),
             self::section('options', 'Understanding Your Options', 'Support types and the profile badge explanation.', [
@@ -163,7 +163,8 @@ class ConnectContentSchema
                 self::f('providers.note', 'Bold Note', 'No directory listing fee.'),
                 self::f('providers.button', 'Button', 'Join Bahali Connect'),
                 self::f('providers.login', 'Login Link', 'Provider login'),
-                self::f('providers.image', 'Photograph', '/images/connect/providers-in-community.jpg', 'image', 'Landscape photo, 4:3 (about 1400×1050).'),
+                self::f('providers.dashboard', 'Dashboard Button (signed in)', 'My Dashboard'),
+                self::f('providers.image', 'Photograph', '/images/connect/providers-in-community.webp', 'image', 'Landscape photo, 4:3 (about 1400×1050).'),
                 self::f('providers.image_alt', 'Photograph description (alt text)', 'Two women talking over coffee in a relaxed seating area.'),
             ]),
             self::section('faq', 'Questions', 'Frequently asked questions.', [
@@ -203,7 +204,7 @@ class ConnectContentSchema
                 self::f('intro.eyebrow', 'Eyebrow', 'ABOUT BAHALI CONNECT'),
                 self::f('intro.title', 'Heading', "Connection rooted\nin *understanding.*", 'textarea', $h),
                 self::f('intro.lead', 'Intro', 'Bahali Connect makes mental health care and community support easier to find for Caribbean communities and the diaspora.', 'textarea', $h),
-                self::f('intro.image', 'Photograph', '/images/connect/everyday-connection.jpg', 'image', 'Landscape photo, 16:10 (about 1600×1000).'),
+                self::f('intro.image', 'Photograph', '/images/connect/everyday-connection.webp', 'image', 'Landscape photo, 16:10 (about 1600×1000).'),
                 self::f('intro.image_alt', 'Photograph description (alt text)', 'Two women sitting on the grass, talking and smiling at each other.'),
             ]),
             self::section('why', 'Why We Created Bahali Connect', null, [
@@ -297,7 +298,7 @@ class ConnectContentSchema
                 self::f('hero.note', 'Bold Line', '**Free to apply. Free to list an approved profile.**', 'text', $h),
                 self::f('hero.button', 'Button', 'Start your application'),
                 self::f('hero.login', 'Login Link', 'Provider login'),
-                self::f('hero.image', 'Photograph', '/images/connect/providers-in-community.jpg', 'image', 'Landscape photo, 4:3 (about 1400×1050).'),
+                self::f('hero.image', 'Photograph', '/images/connect/providers-in-community.webp', 'image', 'Landscape photo, 4:3 (about 1400×1050).'),
                 self::f('hero.image_alt', 'Photograph description (alt text)', 'Two women talking over coffee in a relaxed seating area.'),
             ]),
             self::section('benefits', 'Benefits', 'Three short benefits under the hero.', [
@@ -586,7 +587,7 @@ class ConnectContentSchema
             self::section('lead', 'Lead Story', 'The featured article (chosen in CMS → Blog), its photograph and quote.', [
                 self::f('lead.kicker', 'Kicker', 'A WELCOME FROM OUR FOUNDER'),
                 self::f('lead.link', 'Link Text', 'Read the welcome'),
-                self::f('lead.image', 'Photograph', '/images/connect/moment-of-connection.jpg', 'image', 'Landscape photo, 3:2 (about 1500×1000).'),
+                self::f('lead.image', 'Photograph', '/images/connect/moment-of-connection.webp', 'image', 'Landscape photo, 3:2 (about 1500×1000).'),
                 self::f('lead.image_alt', 'Photograph description (alt text)', 'Two adults sharing coffee and a relaxed conversation at home.'),
                 self::f('quote.eyebrow', 'Eyebrow', 'A THOUGHT TO TAKE WITH YOU', 'text', null, 'Quote'),
                 self::f('quote.text', 'Quote', 'Being strong does not mean you have to carry everything alone.', 'textarea', $h, 'Quote'),
