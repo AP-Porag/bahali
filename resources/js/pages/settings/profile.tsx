@@ -68,6 +68,8 @@ export default function Profile({ mustVerifyEmail, status }: { mustVerifyEmail: 
                                 value={data.email}
                                 onChange={(e) => setData('email', e.target.value)}
                                 required
+                                readOnly
+                                disabled
                                 autoComplete="username"
                                 placeholder="Email address"
                             />
