@@ -74,6 +74,13 @@ function ProviderNavigation({ page, signedIn, role, t }: { page: ConnectPage; si
             document.removeEventListener('keydown', escape);
         };
     }, [open]);
+    if (signedIn && isAdmin) {
+        return (
+            <Link href={URLS.adminDashboard} aria-current={path.startsWith(URLS.adminDashboard) ? 'page' : undefined}>
+                {t('nav.dashboard')}
+            </Link>
+        );
+    }
 
     return (
         <div
@@ -282,26 +289,26 @@ export default function ConnectLayout({
                         </ul>
                     </div>
                     <div className="footer-nav-column">
-                        <h3>{t('footer.providers_title')}</h3>
+                        {/* 👇 Admin হলে হেডিং "Dashboard" হবে, নাহলে "For providers" */}
+                        <h3>{role === 'admin' ? t('nav.dashboard') : t('footer.providers_title')}</h3>
+
                         <ul className="footer-link-group">
-                            {/* লগইন না থাকলে Join লিংক দেখাবে */}
+                            {/* লগআউট থাকলে Join লিংক দেখাবে */}
                             {!signedIn && (
                                 <li>
                                     <Link href={URLS.providers}>{t('footer.providers_join')}</Link>
                                 </li>
                             )}
 
+                            {/* 👇 Admin হলে শুধু Dashboard, Provider হলে Account লিংক */}
                             <li>
-                                <a href={signedIn ? (role === 'admin' ? URLS.adminDashboard : URLS.account) : URLS.login}>
-                                    {/* 👇 এখানে কন্ডিশন বসানো হয়েছে */}
-                                    {
-                                        !signedIn
-                                            ? t('footer.providers_login')
-                                            : role === 'admin'
-                                              ? t('footer.admin_account') || 'My account' // Admin হলে এটি দেখাবে
-                                              : t('footer.providers_account') // Provider হলে এটি দেখাবে
-                                    }
-                                </a>
+                                {role === 'admin' ? (
+                                    <a href={URLS.adminDashboard}>{t('nav.dashboard')}</a>
+                                ) : (
+                                    <a href={signedIn ? URLS.account : URLS.login}>
+                                        {signedIn ? t('footer.providers_account') : t('footer.providers_login')}
+                                    </a>
+                                )}
                             </li>
                         </ul>
                     </div>
