@@ -1,8 +1,10 @@
 <?php
+// app/Http/Controllers/Web/ConnectController.php
 
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ConnectMessageConfirmation;
 use App\Mail\ConnectMessageReceived;
 use App\Models\ConnectMessage;
 use App\Services\Web\ConnectContentService;
@@ -33,9 +35,7 @@ class ConnectController extends Controller
     ];
 
     /** Page text from Admin → CMS → Website Pages (defaults = the approved wording). */
-    public function __construct(private ConnectContentService $content)
-    {
-    }
+    public function __construct(private ConnectContentService $content) {}
 
     public function about(): Response
     {
@@ -90,7 +90,7 @@ class ConnectController extends Controller
 
     /**
      * POST /contact and /report-a-concern.
-     * Validated on the server, stored, then emailed to staff (LEGAL_AND_SUPPORT.md).
+     * Validated on the server, stored, then emailed to staff (LEGAL_AND_SUPPORT.md) and confirmed to the visitor.
      * Success is flashed only after the message is saved; on failure the form keeps the visitor's text.
      */
     public function submit(Request $request): RedirectResponse
@@ -142,6 +142,20 @@ class ConnectController extends Controller
             Mail::to(config('mail.connect_inbox', 'contact@bahali.org'))->send(new ConnectMessageReceived($message));
         } catch (Throwable $e) {
             Log::warning('Connect message saved but staff email failed', ['id' => $message->id, 'error' => $e->getMessage()]);
+        }
+
+        // Confirmation to the visitor: every contact message, and reports that asked for a reply
+        // (an anonymous report, or one without a reply request, gets no email).
+        if ($message->email && ($message->kind === 'contact' || $message->wants_reply)) {
+            try {
+                $label = $report
+                    ? (string) $message->category
+                    : (string) ($this->content->getContent('contact')['topic.' . $message->topic] ?? ucfirst((string) $message->topic));
+
+                Mail::to($message->email)->send(new ConnectMessageConfirmation($message, $label));
+            } catch (Throwable $e) {
+                Log::warning('Connect message saved but confirmation email failed', ['id' => $message->id, 'error' => $e->getMessage()]);
+            }
         }
 
         return back()->with('connect_message_sent', true);
