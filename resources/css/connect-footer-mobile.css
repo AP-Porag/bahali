@@ -91,21 +91,27 @@
         gap: 2px;
         text-align: center;
     }
+    /* Policy links: one centred, wrapping row with tight lines (like the Bahali.org footer). */
     .bc-connect footer .footer-bottom > .legal-links:where(:not(.bc-plain *)) {
         order: 2;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 0 18px;
-        max-width: 360px;
-        margin: 0 auto;
+        align-items: center;
+        gap: 2px 18px;
+        width: 100%;
+        max-width: 100%;
+        margin: 6px auto 0;
         text-align: center;
     }
     .bc-connect footer .footer-bottom > .legal-links a:where(:not(.bc-plain *)) {
-        justify-content: center;
-        min-height: 40px;
-        padding: 4px 0;
-        color: #c9d6d3;
+        display: inline-block;
+        min-height: 0;
+        margin: 0;
+        padding: 2px 0;
+        line-height: 1.45;
+        white-space: nowrap;
+        color: #e1eae8;
     }
     .bc-connect footer .footer-bottom > .legal-links a:hover:where(:not(.bc-plain *)) {
         color: #fff;
