@@ -329,7 +329,7 @@ export default function ConnectLayout({
                     {/* © line + technology partner credit (same font, size and colour; link #FF5619) */}
                     <div className="footer-copyright-row">
                         <span>{fill(t('footer.copyright'), { year: new Date().getFullYear() })}</span>
-                        <FooterCredit text="Technology Partner" />
+                        <FooterCredit text="Technology Partner →" />
                     </div>
                     <nav className="legal-links" aria-label="Legal and support">
                         {LEGAL_LINKS.map(([href, label]) => (
