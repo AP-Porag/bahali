@@ -502,7 +502,7 @@ class ConnectContentSchema
                 self::f('aside.title', 'Heading', 'What to include', 'text', $h),
                 self::f('aside.body', 'Text', 'Describe the issue and identify the relevant profile or page. Include only information needed to understand the concern.', 'textarea', $h),
                 self::f('aside.note', 'Anonymous Note', 'You may leave your name and email blank. Without an email address, the team cannot ask follow-up questions or reply.', 'textarea', $h),
-                self::f('aside.link', 'Link Text (to Contact)', 'General question? Contact Connect'),
+                self::f('aside.link', 'Link Text (to Contact)', 'General question? Contact Connect →'),
                 self::f('aside.small', 'Small Print', 'A directory report is separate from a complaint to a relevant licensing body or authority. A report does not guarantee a particular outcome.', 'textarea', $h),
             ]),
             ...self::supportNotes(),
@@ -841,7 +841,7 @@ MD],
                 self::f('toc.link', 'Contents Link (to Contact)', 'Contact Connect'),
                 self::f('help.title', 'Help Box Heading', 'Need help with the directory?', 'text', $h),
                 self::f('help.button', 'Help Box Button', $button),
-                self::f('help.report', 'Help Box Link (to Report a concern)', 'Report a concern'),
+                self::f('help.report', 'Help Box Link (to Report a concern)', 'Report a concern →'),
             ]),
         ];
     }
