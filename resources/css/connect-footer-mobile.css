@@ -1,0 +1,113 @@
+/* resources/css/connect-footer-mobile.css */
+/*
+ * Bahali Connect — mobile footer (≤ 700px), laid out like the Bahali.org footer:
+ * centred logo + intro, two link columns side by side, a centred note between two dividers,
+ * then the © line and the policy links centred. Desktop and tablet are not touched.
+ * Loaded after connect.css by ConnectLayout.tsx; scoped under .bc-connect like connect.css.
+ */
+@media (max-width: 700px) {
+    .bc-connect footer:where(:not(.bc-plain *)) {
+        padding: 44px 0 24px;
+    }
+
+    .bc-connect footer .footer-top:where(:not(.bc-plain *)) {
+        grid-template-columns: 1fr 1fr;
+        gap: 0 28px;
+    }
+
+    /* Logo, intro and the Bahali.org link — centred. */
+    .bc-connect footer .footer-top > div:first-child:where(:not(.bc-plain *)) {
+        grid-column: 1/-1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-bottom: 34px;
+    }
+    .bc-connect footer .footer-top > div:first-child .bahali-footer-logo:where(:not(.bc-plain *)) {
+        margin: 0 auto 20px;
+    }
+    .bc-connect footer .footer-top > div:first-child .bahali-footer-logo img:where(:not(.bc-plain *)) {
+        width: 168px;
+    }
+    .bc-connect footer .footer-top > div:first-child > p:where(:not(.bc-plain *)) {
+        max-width: 340px;
+        margin: 0 auto 6px;
+    }
+    .bc-connect footer .footer-top > div:first-child > a:not(.bahali-footer-logo):where(:not(.bc-plain *)) {
+        display: inline-block;
+        margin: 4px 0 0;
+    }
+
+    /* Two link columns side by side, no divider above (like the reference). */
+    .bc-connect footer .footer-top .footer-nav-column:where(:not(.bc-plain *)) {
+        border-top: 0;
+        padding-top: 0;
+        min-width: 0;
+    }
+    .bc-connect footer .footer-nav-column h3:where(:not(.bc-plain *)) {
+        font-size: 27px;
+        margin: 0 0 10px;
+    }
+    .bc-connect footer .footer-top .footer-nav-column .footer-link-group a:where(:not(.bc-plain *)) {
+        font-size: 18px;
+        min-height: 44px;
+        padding: 6px 0;
+    }
+
+    /* Note: centred, between two thin dividers. */
+    .bc-connect footer .footer-top .footer-note:where(:not(.bc-plain *)) {
+        grid-column: 1/-1;
+        margin-top: 30px;
+        padding: 28px 0;
+        border-top: 1px solid #ffffff30;
+        border-bottom: 1px solid #ffffff30;
+        text-align: center;
+    }
+    .bc-connect footer .footer-note h3:where(:not(.bc-plain *)) {
+        margin: 0 0 12px;
+    }
+    .bc-connect footer .footer-note .footer-resource:where(:not(.bc-plain *)) {
+        display: inline-block;
+        margin: 0;
+    }
+    .bc-connect footer .footer-note > p:where(:not(.bc-plain *)) {
+        max-width: 340px;
+        margin: 16px auto 0;
+    }
+
+    /* Bottom: © line first, then the policy links — all centred. */
+    .bc-connect footer .footer-bottom:where(:not(.bc-plain *)) {
+        margin-top: 0;
+        padding-top: 24px;
+        border-top: 0;
+        align-items: center;
+        gap: 10px;
+    }
+    .bc-connect footer .footer-bottom > .footer-copyright-row:where(:not(.bc-plain *)) {
+        order: 1;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        text-align: center;
+    }
+    .bc-connect footer .footer-bottom > .legal-links:where(:not(.bc-plain *)) {
+        order: 2;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 18px;
+        max-width: 360px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .bc-connect footer .footer-bottom > .legal-links a:where(:not(.bc-plain *)) {
+        justify-content: center;
+        min-height: 40px;
+        padding: 4px 0;
+        color: #c9d6d3;
+    }
+    .bc-connect footer .footer-bottom > .legal-links a:hover:where(:not(.bc-plain *)) {
+        color: #fff;
+    }
+}

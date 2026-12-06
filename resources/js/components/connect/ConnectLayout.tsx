@@ -2,6 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import FooterCredit from '@/components/madbrain';
+import '../../../css/connect-footer-mobile.css';
 import '../../../css/connect.css';
 
 import { Rich, fill, reader, type ConnectContent } from './content';
